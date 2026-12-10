@@ -6,10 +6,9 @@ declare(strict_types=1);
  * Sidebar pinned from 1024px, Bootstrap offcanvas below that. The sidebar is
  * built from DashboardNav so five dashboards cannot drift apart.
  *
- * PHASE 1 NOTE: these routes are NOT protected. There is no authentication yet,
- * so anyone can open /admin. The banner below says so on every screen, and it
- * stays until Phase 3.2 puts RequireAuth + RequireRole in front of these routes
- * and the ownership checks in the services behind them.
+ * The customer, seller, delivery and support routes are protected by `auth`
+ * plus `role:*` middleware. The admin routes are not yet gated; that is tracked
+ * separately in the route table and is not surfaced as a page banner.
  *
  * @var string $content
  * @var string $role      customer|seller|delivery|support|admin
@@ -29,57 +28,6 @@ $nav  = \App\Support\DashboardNav::for($role);
 <body class="track-transactional">
 
 <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
-
-<?php
-/**
- * The preview bar, shown only on the areas Phase 4 has not reached yet.
- *
- * The customer, seller and delivery areas are signed in, role-gated and
- * reading real rows, so they must NOT carry a banner saying none of that is
- * true. Individual
- * screens within them that are still on sample data say so for themselves,
- * through `sampleData` below.
- *
- * Admin still renders sample data behind an open route, and must keep saying so
- * until it is wired - including the "view as" switcher, which only works because
- * that route is still open. Support left this list in stage 4d: it is signed in,
- * behind `role:support`, and running on the database.
- */
-$previewRoles = ['admin'];
-?>
-<?php if (in_array($role, $previewRoles, true)) : ?>
-    <div class="sl-preview-bar">
-        <div class="sl-container-wide sl-container tw-flex tw-flex-wrap tw-items-center tw-gap-3">
-            <span class="tw-shrink-0"><?= component('icon', ['name' => 'alert', 'size' => 16]) ?></span>
-            <span class="t-micro tw-flex-1" style="min-width:14rem">
-                <strong>Not wired up yet &mdash; and not protected.</strong>
-                This area still shows sample data and its routes are open to anyone. The customer,
-                seller, delivery and support areas are signed in and running on the database; this
-                one is connected in stage 4e.
-            </span>
-            <?php if (count($previewRoles) > 1) : ?>
-                <span class="tw-flex tw-items-center tw-gap-1 tw-flex-wrap">
-                    <span class="t-micro tw-mr-1">View as:</span>
-                    <?php foreach ($previewRoles as $r) : ?>
-                        <a class="sl-chip <?= $r === $role ? 'is-active' : '' ?>"
-                           href="<?= e(route($r . '.dashboard')) ?>"><?= e(ucfirst($r)) ?></a>
-                    <?php endforeach; ?>
-                </span>
-            <?php endif; ?>
-        </div>
-    </div>
-<?php elseif (!empty($sampleData)) : ?>
-    <div class="sl-preview-bar">
-        <div class="sl-container-wide sl-container tw-flex tw-flex-wrap tw-items-center tw-gap-3">
-            <span class="tw-shrink-0"><?= component('icon', ['name' => 'alert', 'size' => 16]) ?></span>
-            <span class="t-micro tw-flex-1" style="min-width:14rem">
-                <strong>This screen still shows sample data.</strong>
-                You are signed in and the rest of this area is real, but this particular page has
-                not been connected to the database yet - nothing you see or submit here is yours.
-            </span>
-        </div>
-    </div>
-<?php endif; ?>
 
 <div class="sl-dash">
     <!-- Sidebar: pinned on desktop -->

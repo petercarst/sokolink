@@ -44,7 +44,7 @@ $totalFailed = 0;
 $failedSuites = [];
 
 foreach ($suites as $label => $path) {
-    $command = sprintf('php %s 2>&1', escapeshellarg($root . '/' . $path));
+    $command = sprintf('%s %s 2>&1', escapeshellarg(PHP_BINARY), escapeshellarg($root . '/' . $path));
 
     $output = [];
     $code   = 0;

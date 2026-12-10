@@ -3,20 +3,21 @@ declare(strict_types=1);
 /**
  * Dashboard top bar: hamburger on mobile, identity and quick actions.
  *
- * The signed-in identity is sample text in Phase 1. Phase 3.2 reads it from the
- * session-derived actor, never from anything the browser sends.
+ * The signed-in identity comes from the session-derived actor, never from
+ * anything the browser sends. Admin still has no authentication, so it falls
+ * back to a role label there.
  *
  * @var string $role
  * @var array{label:string,badge:string,colour:string} $meta
  */
-$people = [
-    'customer' => ['Asha Mwinyi',  'asha@example.co.tz'],
-    'seller'   => ['Mama Lishe Provisions', 'seller.mama.lishe@sokolink.test'],
-    'delivery' => ['Juma Kileo',   'agent.juma@sokolink.test'],
-    'support'  => ['Neema Support', 'support@sokolink.test'],
-    'admin'    => ['Platform Admin', 'admin@sokolink.test'],
-];
-[$who, $email] = $people[$role] ?? ['Sample User', 'user@sokolink.test'];
+$who   = \App\Core\Auth::name();
+$email = \App\Core\Auth::email();
+
+if ($who === 'Guest') {
+    $who = $meta['label'];
+}
+
+$email = $email ?? '';
 ?>
 <header class="sl-dash-top">
     <div class="sl-container-wide sl-container tw-flex tw-items-center tw-gap-3">
@@ -51,8 +52,6 @@ $people = [
                         <span class="t-body-strong tw-block"><?= e($who) ?></span>
                         <span class="t-micro t-muted"><?= e($email) ?></span>
                     </li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li><span class="dropdown-item-text t-micro t-muted">Sample identity - Phase 1 preview</span></li>
                 </ul>
             </div>
         </div>

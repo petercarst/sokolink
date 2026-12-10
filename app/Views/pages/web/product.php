@@ -49,9 +49,6 @@ $reviewTotal = max(1, count($reviews));
                         </button>
                     <?php endforeach; ?>
                 </div>
-                <p class="t-micro t-muted-dark tw-mt-3">
-                    Placeholder imagery. Real product photography replaces this once supplied (OQ-06c).
-                </p>
             </div>
 
             <!-- Buy panel -->

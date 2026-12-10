@@ -433,7 +433,8 @@ TestRunner::section('E. SCHEDULED TASKS - running one twice is a no-op');
 
 $console = static function (string $task, string $extra = ''): array {
     $command = sprintf(
-        'php %s %s %s 2>&1',
+        '%s %s %s %s 2>&1',
+        escapeshellarg(PHP_BINARY),
         escapeshellarg(dirname(__DIR__, 1) . '/../bin/console.php'),
         escapeshellarg($task),
         $extra

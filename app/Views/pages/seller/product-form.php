@@ -112,17 +112,6 @@ foreach ($categories as $category) {
                         PLACEHOLDER, so nobody browsing mistakes it for your artwork.
                     </p>
 
-                    <div class="sl-alert sl-alert-info tw-mb-0">
-                        <span class="tw-shrink-0 tw-mt-px"><?= component('icon', ['name' => 'info', 'size' => 18]) ?></span>
-                        <span>
-                            <strong>Uploads are not connected yet.</strong>
-                            Rather than show you a file picker that quietly discards what you choose,
-                            there is no control here. When it arrives it will accept JPEG, PNG and
-                            WebP up to 3&nbsp;MB, check each file's actual content rather than its
-                            name, strip the metadata and re-encode it, so nothing hidden inside an
-                            image survives the upload (FR-CAT-04, NFR-SEC-06).
-                        </span>
-                    </div>
                 </section>
 
                 <section class="sl-card">

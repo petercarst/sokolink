@@ -16,15 +16,6 @@ declare(strict_types=1);
         'subtitle' => 'Your business details, how you handle orders, and what you are notified about.',
     ]) ?>
 
-    <div class="sl-alert sl-alert-info tw-mb-6">
-        <span class="tw-shrink-0 tw-mt-px"><?= component('icon', ['name' => 'info', 'size' => 18]) ?></span>
-        <span>
-            <strong>Only &ldquo;Order handling&rdquo; is connected so far.</strong>
-            What you save there is stored and takes effect immediately. The other panels on this
-            page still show sample data and are wired in a later Phase 4 stage.
-        </span>
-    </div>
-
     <div class="xl:tw-grid xl:tw-gap-8 tw-items-start" style="grid-template-columns: minmax(0, 1fr) 340px;">
         <div>
             <section class="sl-card tw-mb-6">
